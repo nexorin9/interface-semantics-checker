@@ -1,0 +1,413 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://lab.com/lis/lis-rest-api.json",
+  "title": "LIS REST API - 检验信息系统 REST接口定义",
+  "description": "LIS系统REST API接口定义，用于标本、检验申请、检验结果等业务",
+  "version": "1.0.0",
+  "definitions": {
+    "Specimen": {
+      "type": "object",
+      "title": "标本信息",
+      "description": "检验标本主档信息",
+      "properties": {
+        "specimenId": {
+          "type": "string",
+          "description": "标本唯一ID",
+          "minLength": 1,
+          "example": "SP20240001"
+        },
+        "specimenPatientId": {
+          "type": "string",
+          "description": "患者ID（关联患者主索引）",
+          "minLength": 1,
+          "example": "P20240001"
+        },
+        "labVisitId": {
+          "type": "string",
+          "description": "检验就诊ID",
+          "example": "LV20240001001"
+        },
+        "specimenType": {
+          "type": "string",
+          "description": "标本类型：血/尿/便等",
+          "enum": ["血", "尿", "便", "痰", "其他"],
+          "example": "血"
+        },
+        "specimenCollectTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "标本采集时间",
+          "example": "2024-01-15T09:00:00Z"
+        },
+        "specimenReceiveTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "标本接收时间",
+          "example": "2024-01-15T09:30:00Z"
+        },
+        "collectorId": {
+          "type": "string",
+          "description": "采集人ID",
+          "example": "NUR001"
+        },
+        "collectorName": {
+          "type": "string",
+          "description": "采集人姓名",
+          "example": "护士小红"
+        },
+        "specimenStatus": {
+          "type": "string",
+          "description": "标本状态：已采集/已接收/已检验/已销毁",
+          "enum": ["已采集", "已接收", "已检验", "已销毁"],
+          "example": "已接收"
+        }
+      },
+      "required": ["specimenId", "specimenPatientId", "labVisitId", "specimenType", "specimenCollectTime"]
+    },
+    "TestResult": {
+      "type": "object",
+      "title": "检验结果",
+      "description": "检验项目结果信息",
+      "properties": {
+        "resultId": {
+          "type": "string",
+          "description": "结果ID",
+          "minLength": 1,
+          "example": "R20240001001"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "关联标本ID",
+          "minLength": 1,
+          "example": "SP20240001"
+        },
+        "testCode": {
+          "type": "string",
+          "description": "检验项目代码",
+          "example": "CBC001"
+        },
+        "testName": {
+          "type": "string",
+          "description": "检验项目名称",
+          "example": "白细胞计数"
+        },
+        "resultValue": {
+          "type": "string",
+          "description": "检验结果值",
+          "example": "6.5"
+        },
+        "resultUnit": {
+          "type": "string",
+          "description": "结果单位",
+          "example": "10^9/L"
+        },
+        "referenceRange": {
+          "type": "string",
+          "description": "参考值范围",
+          "example": "4.0-10.0"
+        },
+        "isAbnormal": {
+          "type": "string",
+          "description": "是否异常：H高/L低/N正常",
+          "enum": ["H", "L", "N"],
+          "example": "N"
+        },
+        "resultStatus": {
+          "type": "string",
+          "description": "结果状态：初稿/已审核/已修改",
+          "enum": ["初稿", "已审核", "已修改"],
+          "example": "已审核"
+        },
+        "testTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "检验时间",
+          "example": "2024-01-15T10:30:00Z"
+        },
+        "testerId": {
+          "type": "string",
+          "description": "检验人ID",
+          "example": "LAB001"
+        },
+        "testerName": {
+          "type": "string",
+          "description": "检验人姓名",
+          "example": "检验师小李"
+        }
+      },
+      "required": ["resultId", "specimenId", "testCode", "testName", "resultValue", "resultStatus", "testTime"]
+    },
+    "LabOrder": {
+      "type": "object",
+      "title": "检验申请",
+      "description": "检验科室开立的检验申请单",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "检验申请单号",
+          "minLength": 1,
+          "example": "LO20240001001"
+        },
+        "specimenPatientId": {
+          "type": "string",
+          "description": "患者ID",
+          "minLength": 1,
+          "example": "P20240001"
+        },
+        "labVisitId": {
+          "type": "string",
+          "description": "就诊ID",
+          "example": "LV20240001001"
+        },
+        "orderDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "申请日期时间",
+          "example": "2024-01-15T08:30:00Z"
+        },
+        "deptCode": {
+          "type": "string",
+          "description": "申请科室编码",
+          "example": "D0001"
+        },
+        "physicianId": {
+          "type": "string",
+          "description": "开单医生ID",
+          "example": "DOC001"
+        },
+        "physicianName": {
+          "type": "string",
+          "description": "开单医生姓名",
+          "example": "李医生"
+        },
+        "diagnosisDesc": {
+          "type": "string",
+          "description": "临床诊断描述",
+          "example": "发热待查"
+        },
+        "priority": {
+          "type": "string",
+          "description": "优先级：常规/紧急",
+          "enum": ["常规", "紧急"],
+          "example": "常规"
+        },
+        "orderStatus": {
+          "type": "string",
+          "description": "申请单状态：已开立/已采样/已接收/已完成/已取消",
+          "enum": ["已开立", "已采样", "已接收", "已完成", "已取消"],
+          "example": "已采样"
+        }
+      },
+      "required": ["orderId", "specimenPatientId", "orderDate", "deptCode", "physicianId", "priority"]
+    },
+    "Patient": {
+      "type": "object",
+      "title": "患者信息",
+      "description": "患者主档信息（LIS视角）",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "description": "患者ID",
+          "minLength": 1,
+          "example": "P20240001"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名",
+          "minLength": 1,
+          "example": "张三"
+        },
+        "gender": {
+          "type": "string",
+          "description": "性别：M男/F女",
+          "enum": ["M", "F"],
+          "example": "M"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "出生日期",
+          "example": "1990-01-15"
+        },
+        "phone": {
+          "type": "string",
+          "description": "联系电话",
+          "example": "13800138000"
+        }
+      },
+      "required": ["patientId", "patientName"]
+    }
+  },
+  "paths": {
+    "/specimens/{specimenId}": {
+      "get": {
+        "operationId": "getSpecimen",
+        "summary": "获取标本信息",
+        "description": "根据标本ID获取标本详细信息",
+        "tags": ["标本管理"],
+        "parameters": [
+          {
+            "name": "specimenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "标本ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取标本信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Specimen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/results/{resultId}": {
+      "get": {
+        "operationId": "getTestResult",
+        "summary": "获取检验结果",
+        "description": "根据结果ID获取检验详细信息",
+        "tags": ["结果管理"],
+        "parameters": [
+          {
+            "name": "resultId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "结果ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取检验结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/TestResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "createLabOrder",
+        "summary": "创建检验申请",
+        "description": "创建新的检验申请单",
+        "tags": ["申请管理"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/definitions/LabOrder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "申请创建成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orderId": {
+                      "type": "string",
+                      "description": "申请单号"
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/specimens/{specimenId}/results": {
+      "get": {
+        "operationId": "getResultsBySpecimen",
+        "summary": "获取标本的所有检验结果",
+        "description": "根据标本ID获取该标本的所有检验结果列表",
+        "tags": ["结果管理"],
+        "parameters": [
+          {
+            "name": "specimenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "标本ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取检验结果列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/TestResult"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/patients/{patientId}/specimens": {
+      "get": {
+        "operationId": "getPatientSpecimens",
+        "summary": "获取患者的所有标本",
+        "description": "获取指定患者的所有检验标本",
+        "tags": ["标本管理"],
+        "parameters": [
+          {
+            "name": "patientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "患者ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功获取标本列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/Specimen"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

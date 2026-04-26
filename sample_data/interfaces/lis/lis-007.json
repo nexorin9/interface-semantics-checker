@@ -1,0 +1,265 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://hospital.com/lis/lis-7.json",
+  "title": "LIS 7 - 呼吸科接口",
+  "description": "LIS系统接口定义文件 #7，用于呼吸科业务",
+  "version": "1.0.0",
+  "definitions": {
+    "Patient7_0": {
+      "type": "object",
+      "title": "Patient",
+      "description": "Patient信息定义",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "description": "患者ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        }
+      },
+      "required": [
+        "subjectId",
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId"
+      ]
+    },
+    "Visit7_1": {
+      "type": "object",
+      "title": "Visit",
+      "description": "Visit信息定义",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        }
+      },
+      "required": [
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId"
+      ]
+    },
+    "Order7_2": {
+      "type": "object",
+      "title": "Order",
+      "description": "Order信息定义",
+      "properties": {
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        }
+      },
+      "required": [
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode"
+      ]
+    },
+    "Report7_3": {
+      "type": "object",
+      "title": "Report",
+      "description": "Report信息定义",
+      "properties": {
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        },
+        "departmentName": {
+          "type": "string",
+          "description": "科室名称"
+        },
+        "diagnosisCode": {
+          "type": "string",
+          "description": "诊断编码"
+        }
+      },
+      "required": [
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode",
+        "departmentName",
+        "diagnosisCode"
+      ]
+    }
+  },
+  "paths": {
+    "/patient/7_0": {
+      "get": {
+        "operationId": "getPatient7_0",
+        "summary": "获取Patient信息",
+        "description": "获取Patient详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Patient7_0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visit/7_1": {
+      "get": {
+        "operationId": "getVisit7_1",
+        "summary": "获取Visit信息",
+        "description": "获取Visit详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Visit7_1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order/7_2": {
+      "get": {
+        "operationId": "getOrder7_2",
+        "summary": "获取Order信息",
+        "description": "获取Order详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Order7_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/7_3": {
+      "get": {
+        "operationId": "getReport7_3",
+        "summary": "获取Report信息",
+        "description": "获取Report详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Report7_3"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

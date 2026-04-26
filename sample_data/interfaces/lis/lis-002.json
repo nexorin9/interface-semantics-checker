@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://hospital.com/lis/lis-2.json",
+  "title": "LIS 2 - 儿科接口",
+  "description": "LIS系统接口定义文件 #2，用于儿科业务",
+  "version": "1.0.0",
+  "definitions": {
+    "Patient2_0": {
+      "type": "object",
+      "title": "Patient",
+      "description": "Patient信息定义",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "description": "患者ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        }
+      },
+      "required": [
+        "subjectId",
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId"
+      ]
+    },
+    "Visit2_1": {
+      "type": "object",
+      "title": "Visit",
+      "description": "Visit信息定义",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        }
+      },
+      "required": [
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId"
+      ]
+    },
+    "Order2_2": {
+      "type": "object",
+      "title": "Order",
+      "description": "Order信息定义",
+      "properties": {
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        }
+      },
+      "required": [
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode"
+      ]
+    },
+    "Report2_3": {
+      "type": "object",
+      "title": "Report",
+      "description": "Report信息定义",
+      "properties": {
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        },
+        "departmentName": {
+          "type": "string",
+          "description": "科室名称"
+        },
+        "diagnosisCode": {
+          "type": "string",
+          "description": "诊断编码"
+        }
+      },
+      "required": [
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode",
+        "departmentName",
+        "diagnosisCode"
+      ]
+    },
+    "Specimen2_4": {
+      "type": "object",
+      "title": "Specimen",
+      "description": "Specimen信息定义",
+      "properties": {
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        },
+        "departmentName": {
+          "type": "string",
+          "description": "科室名称"
+        },
+        "diagnosisCode": {
+          "type": "string",
+          "description": "诊断编码"
+        },
+        "diagnosisName": {
+          "type": "string",
+          "description": "诊断名称"
+        },
+        "orderDate": {
+          "type": "date-time",
+          "description": "医嘱日期"
+        }
+      },
+      "required": [
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode",
+        "departmentName",
+        "diagnosisCode",
+        "diagnosisName",
+        "orderDate"
+      ]
+    }
+  },
+  "paths": {
+    "/patient/2_0": {
+      "get": {
+        "operationId": "getPatient2_0",
+        "summary": "获取Patient信息",
+        "description": "获取Patient详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Patient2_0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visit/2_1": {
+      "get": {
+        "operationId": "getVisit2_1",
+        "summary": "获取Visit信息",
+        "description": "获取Visit详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Visit2_1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order/2_2": {
+      "get": {
+        "operationId": "getOrder2_2",
+        "summary": "获取Order信息",
+        "description": "获取Order详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Order2_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/2_3": {
+      "get": {
+        "operationId": "getReport2_3",
+        "summary": "获取Report信息",
+        "description": "获取Report详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Report2_3"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/specimen/2_4": {
+      "get": {
+        "operationId": "getSpecimen2_4",
+        "summary": "获取Specimen信息",
+        "description": "获取Specimen详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Specimen2_4"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

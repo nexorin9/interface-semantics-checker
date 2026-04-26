@@ -1,0 +1,286 @@
+{
+  "name": "PACS_Study_IOD",
+  "system": "PACS",
+  "version": "1.0",
+  "description": "DICOM Study Information Object Definition for PACS system",
+  "modules": [
+    {
+      "name": "PatientModule",
+      "description": "Patient identification and demographic information",
+      "attributes": [
+        {
+          "tag": "0010,0010",
+          "name": "PatientName",
+          "vr": "PN",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Patient's full name"
+        },
+        {
+          "tag": "0010,0020",
+          "name": "PatientID",
+          "vr": "LO",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Unique identifier for the patient"
+        },
+        {
+          "tag": "0010,0030",
+          "name": "PatientBirthDate",
+          "vr": "DA",
+          "vm": "1",
+          "optionality": "2",
+          "description": "Patient's birth date"
+        },
+        {
+          "tag": "0010,0040",
+          "name": "PatientSex",
+          "vr": "CS",
+          "vm": "1",
+          "optionality": "2",
+          "description": "Patient's sex (M/F/O)"
+        },
+        {
+          "tag": "0010,1010",
+          "name": "PatientAge",
+          "vr": "AS",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Patient's age"
+        }
+      ]
+    },
+    {
+      "name": "StudyModule",
+      "description": "Study examination information",
+      "attributes": [
+        {
+          "tag": "0020,000D",
+          "name": "StudyInstanceUID",
+          "vr": "UI",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Unique identifier for the Study"
+        },
+        {
+          "tag": "0008,0020",
+          "name": "StudyDate",
+          "vr": "DA",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Date the study started"
+        },
+        {
+          "tag": "0008,0030",
+          "name": "StudyTime",
+          "vr": "TM",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Time the study started"
+        },
+        {
+          "tag": "0008,0050",
+          "name": "AccessionNumber",
+          "vr": "SH",
+          "vm": "1",
+          "optionality": "2",
+          "description": "Hospital's accession number for the study"
+        },
+        {
+          "tag": "0008,0090",
+          "name": "ReferringPhysicianName",
+          "vr": "PN",
+          "vm": "1",
+          "optionality": "2",
+          "description": "Name of the referring physician"
+        },
+        {
+          "tag": "0008,1030",
+          "name": "StudyDescription",
+          "vr": "LO",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Institution-generated description of the study"
+        },
+        {
+          "tag": "0008,0050",
+          "name": "AccessionNumber",
+          "vr": "SH",
+          "vm": "1",
+          "optionality": "2",
+          "description": "Primary identification number for the study"
+        }
+      ]
+    },
+    {
+      "name": "SeriesModule",
+      "description": "Series information within a study",
+      "attributes": [
+        {
+          "tag": "0020,000E",
+          "name": "SeriesInstanceUID",
+          "vr": "UI",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Unique identifier for the Series"
+        },
+        {
+          "tag": "0020,0011",
+          "name": "SeriesNumber",
+          "vr": "IS",
+          "vm": "1",
+          "optionality": "1",
+          "description": "A number that identifies this Series"
+        },
+        {
+          "tag": "0008,0060",
+          "name": "Modality",
+          "vr": "CS",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Type of equipment that originally acquired the data (CT, MR, US, etc.)"
+        },
+        {
+          "tag": "0008,103E",
+          "name": "SeriesDescription",
+          "vr": "LO",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Description of the Series"
+        },
+        {
+          "tag": "0008,0021",
+          "name": "SeriesDate",
+          "vr": "DA",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Date the Series started"
+        },
+        {
+          "tag": "0008,0031",
+          "name": "SeriesTime",
+          "vr": "TM",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Time the Series started"
+        },
+        {
+          "tag": "0008,0070",
+          "name": "Manufacturer",
+          "vr": "LO",
+          "vm": "1",
+          "optionality": "3",
+          "description": "Manufacturer of the equipment"
+        }
+      ]
+    },
+    {
+      "name": "SOPCommonModule",
+      "description": "Common SOP class information",
+      "attributes": [
+        {
+          "tag": "0008,0018",
+          "name": "SOPInstanceUID",
+          "vr": "UI",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Unique identifier for the SOP Instance"
+        },
+        {
+          "tag": "0008,0016",
+          "name": "SOPClassUID",
+          "vr": "UI",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Uniquely identifies the SOP Class"
+        },
+        {
+          "tag": "0008,0008",
+          "name": "ImageType",
+          "vr": "CS",
+          "vm": "1-n",
+          "optionality": "3",
+          "description": "Image identification characteristics"
+        },
+        {
+          "tag": "0008,0016",
+          "name": "SOPClassUID",
+          "vr": "UI",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Type of SOP Class"
+        }
+      ]
+    },
+    {
+      "name": "ImageModule",
+      "description": "General image and pixel data information",
+      "attributes": [
+        {
+          "tag": "0028,0010",
+          "name": "Rows",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Number of rows in the image"
+        },
+        {
+          "tag": "0028,0011",
+          "name": "Columns",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Number of columns in the image"
+        },
+        {
+          "tag": "0028,0002",
+          "name": "SamplesPerPixel",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Number of samples (color channels) per pixel"
+        },
+        {
+          "tag": "0028,0004",
+          "name": "PhotometricInterpretation",
+          "vr": "CS",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Photometric interpretation (MONOCHROME1, MONOCHROME2, RGB, etc.)"
+        },
+        {
+          "tag": "0028,0100",
+          "name": "BitsAllocated",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Bits allocated for each pixel sample"
+        },
+        {
+          "tag": "0028,0101",
+          "name": "BitsStored",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Bits stored for each pixel sample"
+        },
+        {
+          "tag": "0028,0102",
+          "name": "HighBit",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "High bit position"
+        },
+        {
+          "tag": "0028,0103",
+          "name": "PixelRepresentation",
+          "vr": "US",
+          "vm": "1",
+          "optionality": "1",
+          "description": "Pixel data representation (0=unsigned, 1=two's complement)"
+        }
+      ]
+    }
+  ]
+}

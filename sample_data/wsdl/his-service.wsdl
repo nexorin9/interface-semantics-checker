@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://hospital.com/his/"
+                  targetNamespace="http://hospital.com/his/"
+                  name="HISService">
+
+  <!-- HIS 医院信息系统 - 挂号与患者服务接口 -->
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://hospital.com/his/">
+
+      <!-- 患者信息复杂类型 -->
+      <xsd:complexType name="PatientType">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者唯一标识ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者姓名</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="gender" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>性别：M男/F女</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="birthDate" type="xsd:date" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>出生日期</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="idCardNo" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>身份证号</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="phoneNo" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>联系电话</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="address" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>家庭住址</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- 就诊记录类型 -->
+      <xsd:complexType name="VisitType">
+        <xsd:sequence>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊唯一标识</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者ID（关联患者表）</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="visitDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊日期时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="visitType" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊类型：门诊/急诊/住院</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>科室编码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="departmentName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>科室名称</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>医生工号</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>医生姓名</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="chiefComplaint" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>主诉</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="diagnosisCode" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>诊断编码（ICD-10）</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="diagnosisName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>诊断名称</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- 挂号记录类型 -->
+      <xsd:complexType name="RegistrationType">
+        <xsd:sequence>
+          <xsd:element name="regId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>挂号序号</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊ID（挂号后生成）</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="regDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>挂号日期时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="scheduleId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>排班ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="visitType" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊类型</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>科室编码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="doctorCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>医生编码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="visitStatus" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>状态：已挂号/已就诊/已退号</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- 费用项目类型 -->
+      <xsd:complexType name="FeeItemType">
+        <xsd:sequence>
+          <xsd:element name="itemId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>费用项目ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="itemName" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>费用项目名称</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="itemCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>费用项目代码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="price" type="xsd:decimal" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>单价</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="quantity" type="xsd:integer" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>数量</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="unit" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>单位</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="totalAmount" type="xsd:decimal" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>总金额</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="chargeDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>收费日期时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- 消息定义 -->
+  <wsdl:message name="GetPatientRequest">
+    <wsdl:part name="patientId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientResponse">
+    <wsdl:part name="patient" type="tns:PatientType"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetVisitRequest">
+    <wsdl:part name="visitId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetVisitResponse">
+    <wsdl:part name="visit" type="tns:VisitType"/>
+  </wsdl:message>
+
+  <wsdl:message name="CreateRegistrationRequest">
+    <wsdl:part name="registration" type="tns:RegistrationType"/>
+  </wsdl:message>
+  <wsdl:message name="CreateRegistrationResponse">
+    <wsdl:part name="regId" type="xsd:string"/>
+    <wsdl:part name="success" type="xsd:boolean"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetFeeItemsRequest">
+    <wsdl:part name="visitId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetFeeItemsResponse">
+    <wsdl:part name="items" type="tns:FeeItemType"/>
+  </wsdl:message>
+
+  <!-- 端口类型定义 -->
+  <wsdl:portType name="HISPortType">
+    <wsdl:operation name="getPatient">
+      <wsdl:documentation>根据患者ID获取患者信息</wsdl:documentation>
+      <wsdl:input message="tns:GetPatientRequest"/>
+      <wsdl:output message="tns:GetPatientResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="getVisit">
+      <wsdl:documentation>根据就诊ID获取就诊记录</wsdl:documentation>
+      <wsdl:input message="tns:GetVisitRequest"/>
+      <wsdl:output message="tns:GetVisitResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="createRegistration">
+      <wsdl:documentation>创建挂号记录</wsdl:documentation>
+      <wsdl:input message="tns:CreateRegistrationRequest"/>
+      <wsdl:output message="tns:CreateRegistrationResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="getFeeItems">
+      <wsdl:documentation>获取患者费用明细</wsdl:documentation>
+      <wsdl:input message="tns:GetFeeItemsRequest"/>
+      <wsdl:output message="tns:GetFeeItemsResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- 绑定定义 -->
+  <wsdl:binding name="HISSoapBinding" type="tns:HISPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPatient">
+      <soap:operation soapAction="http://hospital.com/his/getPatient"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getVisit">
+      <soap:operation soapAction="http://hospital.com/his/getVisit"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createRegistration">
+      <soap:operation soapAction="http://hospital.com/his/createRegistration"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFeeItems">
+      <soap:operation soapAction="http://hospital.com/his/getFeeItems"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- 服务定义 -->
+  <wsdl:service name="HISService">
+    <wsdl:port name="HISPort" binding="tns:HISSoapBinding">
+      <soap:address location="http://localhost:8080/his/services"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

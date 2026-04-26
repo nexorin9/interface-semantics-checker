@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://hospital.com/lis/"
+                  name="LISService4"
+                  targetNamespace="http://hospital.com/lis/">
+
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                targetNamespace="http://hospital.com/lis/">
+
+      <!-- LIS Patient Type 4 -->
+      <xsd:complexType name="PatientType4">
+        <xsd:sequence>
+          <xsd:element name="clientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- LIS Visit Type 4 -->
+      <xsd:complexType name="VisitType4">
+        <xsd:sequence>
+          <xsd:element name="clientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- LIS Order Type 4 -->
+      <xsd:complexType name="OrderType4">
+        <xsd:sequence>
+          <xsd:element name="clientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="GetPatientRequest4">
+    <wsdl:part name="patientId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientResponse4">
+    <wsdl:part name="patient" type="tns:PatientType4"/>
+  </wsdl:message>
+
+  <wsdl:portType name="LISPortType4">
+    <wsdl:operation name="getPatient4">
+      <wsdl:input message="tns:GetPatientRequest4"/>
+      <wsdl:output message="tns:GetPatientResponse4"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="LISSoapBinding4" type="tns:LISPortType4">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPatient4">
+      <soap:operation soapAction="http://hospital.com/lis/getPatient4"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="LISService4">
+    <wsdl:port name="LISPort4" binding="tns:LISSoapBinding4">
+      <soap:address location="http://hospital.com/lis/service4"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

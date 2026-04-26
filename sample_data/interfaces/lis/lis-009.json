@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://hospital.com/lis/lis-9.json",
+  "title": "LIS 9 - 急诊接口",
+  "description": "LIS系统接口定义文件 #9，用于急诊业务",
+  "version": "1.0.0",
+  "definitions": {
+    "Patient9_0": {
+      "type": "object",
+      "title": "Patient",
+      "description": "Patient信息定义",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "description": "患者ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        }
+      },
+      "required": [
+        "clientId",
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId"
+      ]
+    },
+    "Visit9_1": {
+      "type": "object",
+      "title": "Visit",
+      "description": "Visit信息定义",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        }
+      },
+      "required": [
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId"
+      ]
+    },
+    "Order9_2": {
+      "type": "object",
+      "title": "Order",
+      "description": "Order信息定义",
+      "properties": {
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        }
+      },
+      "required": [
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode"
+      ]
+    }
+  },
+  "paths": {
+    "/patient/9_0": {
+      "get": {
+        "operationId": "getPatient9_0",
+        "summary": "获取Patient信息",
+        "description": "获取Patient详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Patient9_0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visit/9_1": {
+      "get": {
+        "operationId": "getVisit9_1",
+        "summary": "获取Visit信息",
+        "description": "获取Visit详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Visit9_1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order/9_2": {
+      "get": {
+        "operationId": "getOrder9_2",
+        "summary": "获取Order信息",
+        "description": "获取Order详细信息",
+        "tags": [
+          "LIS"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Order9_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

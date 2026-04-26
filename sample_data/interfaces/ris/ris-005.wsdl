@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://hospital.com/ris/"
+                  name="RISService5"
+                  targetNamespace="http://hospital.com/ris/">
+
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                targetNamespace="http://hospital.com/ris/">
+
+      <!-- RIS Patient Type 5 -->
+      <xsd:complexType name="PatientType5">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- RIS Visit Type 5 -->
+      <xsd:complexType name="VisitType5">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- RIS Order Type 5 -->
+      <xsd:complexType name="OrderType5">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="GetPatientRequest5">
+    <wsdl:part name="patientId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientResponse5">
+    <wsdl:part name="patient" type="tns:PatientType5"/>
+  </wsdl:message>
+
+  <wsdl:portType name="RISPortType5">
+    <wsdl:operation name="getPatient5">
+      <wsdl:input message="tns:GetPatientRequest5"/>
+      <wsdl:output message="tns:GetPatientResponse5"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="RISSoapBinding5" type="tns:RISPortType5">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPatient5">
+      <soap:operation soapAction="http://hospital.com/ris/getPatient5"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="RISService5">
+    <wsdl:port name="RISPort5" binding="tns:RISSoapBinding5">
+      <soap:address location="http://hospital.com/ris/service5"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

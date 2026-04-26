@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://lab.com/lis/"
+                  targetNamespace="http://lab.com/lis/"
+                  name="LISService">
+
+  <!-- LIS 检验信息系统 - 标本与检验结果接口 -->
+  <!-- 注意：以下字段与HIS系统存在语义对应但命名不同 -->
+  <!-- HIS:patientId <-> LIS:specimenPatientId -->
+  <!-- HIS:visitId <-> LIS:labVisitId -->
+  <!-- HIS:visitDate <-> LIS:specimenCollectTime -->
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://lab.com/lis/">
+
+      <!-- 标本信息类型 -->
+      <xsd:complexType name="SpecimenType">
+        <xsd:sequence>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>标本唯一ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenPatientId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者ID（关联患者主索引）</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="labVisitId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验就诊ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenType" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>标本类型：血/尿/便等</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenCollectTime" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>标本采集时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenReceiveTime" type="xsd:dateTime" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>标本接收时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="collectorId" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>采集人ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="collectorName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>采集人姓名</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- 检验项目结果类型 -->
+      <xsd:complexType name="TestResultType">
+        <xsd:sequence>
+          <xsd:element name="resultId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>结果ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>关联标本ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="testCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验项目代码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="testName" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验项目名称</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="resultValue" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验结果值</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="resultUnit" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>结果单位</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="referenceRange" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>参考值范围</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="isAbnormal" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>是否异常：H高/L低/N正常</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="resultStatus" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>结果状态：初稿/已审核/已修改</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="testTime" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="testerId" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验人ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="testerName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验人姓名</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- 检验申请类型 -->
+      <xsd:complexType name="LabOrderType">
+        <xsd:sequence>
+          <xsd:element name="orderId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>检验申请单号</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="specimenPatientId" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>患者ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="labVisitId" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>就诊ID</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="orderDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>申请日期时间</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>申请科室编码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="doctorCode" type="xsd:string" minOccurs="1" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>开单医生编码</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>开单医生姓名</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="diagnosisDesc" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>临床诊断描述</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+          <xsd:element name="priority" type="xsd:string" minOccurs="0" maxOccurs="1">
+            <xsd:annotation>
+              <xsd:documentation>优先级：常规/紧急</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <!-- 消息定义 -->
+  <wsdl:message name="GetSpecimenRequest">
+    <wsdl:part name="specimenId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetSpecimenResponse">
+    <wsdl:part name="specimen" type="tns:SpecimenType"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetTestResultRequest">
+    <wsdl:part name="resultId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetTestResultResponse">
+    <wsdl:part name="result" type="tns:TestResultType"/>
+  </wsdl:message>
+
+  <wsdl:message name="CreateLabOrderRequest">
+    <wsdl:part name="order" type="tns:LabOrderType"/>
+  </wsdl:message>
+  <wsdl:message name="CreateLabOrderResponse">
+    <wsdl:part name="orderId" type="xsd:string"/>
+    <wsdl:part name="success" type="xsd:boolean"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetResultsBySpecimenRequest">
+    <wsdl:part name="specimenId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetResultsBySpecimenResponse">
+    <wsdl:part name="results" type="tns:TestResultType"/>
+  </wsdl:message>
+
+  <!-- 端口类型定义 -->
+  <wsdl:portType name="LISPortType">
+    <wsdl:operation name="getSpecimen">
+      <wsdl:documentation>根据标本ID获取标本信息</wsdl:documentation>
+      <wsdl:input message="tns:GetSpecimenRequest"/>
+      <wsdl:output message="tns:GetSpecimenResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="getTestResult">
+      <wsdl:documentation>根据结果ID获取检验结果</wsdl:documentation>
+      <wsdl:input message="tns:GetTestResultRequest"/>
+      <wsdl:output message="tns:GetTestResultResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="createLabOrder">
+      <wsdl:documentation>创建检验申请</wsdl:documentation>
+      <wsdl:input message="tns:CreateLabOrderRequest"/>
+      <wsdl:output message="tns:CreateLabOrderResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="getResultsBySpecimen">
+      <wsdl:documentation>根据标本ID获取所有检验结果</wsdl:documentation>
+      <wsdl:input message="tns:GetResultsBySpecimenRequest"/>
+      <wsdl:output message="tns:GetResultsBySpecimenResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- 绑定定义 -->
+  <wsdl:binding name="LISSoapBinding" type="tns:LISPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getSpecimen">
+      <soap:operation soapAction="http://lab.com/lis/getSpecimen"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTestResult">
+      <soap:operation soapAction="http://lab.com/lis/getTestResult"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createLabOrder">
+      <soap:operation soapAction="http://lab.com/lis/createLabOrder"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getResultsBySpecimen">
+      <soap:operation soapAction="http://lab.com/lis/getResultsBySpecimen"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- 服务定义 -->
+  <wsdl:service name="LISService">
+    <wsdl:port name="LISPort" binding="tns:LISSoapBinding">
+      <soap:address location="http://localhost:8081/lis/services"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

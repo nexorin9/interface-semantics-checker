@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://hospital.com/his/"
+                  name="HISService12"
+                  targetNamespace="http://hospital.com/his/">
+
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                targetNamespace="http://hospital.com/his/">
+
+      <!-- HIS Patient Type 12 -->
+      <xsd:complexType name="PatientType12">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- HIS Visit Type 12 -->
+      <xsd:complexType name="VisitType12">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="doctorName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentCode" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="departmentName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- HIS Order Type 12 -->
+      <xsd:complexType name="OrderType12">
+        <xsd:sequence>
+          <xsd:element name="patientId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="patientName" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="visitId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="specimenId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="studyId" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="reportId" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="GetPatientRequest12">
+    <wsdl:part name="patientId" type="xsd:string"/>
+  </wsdl:message>
+  <wsdl:message name="GetPatientResponse12">
+    <wsdl:part name="patient" type="tns:PatientType12"/>
+  </wsdl:message>
+
+  <wsdl:portType name="HISPortType12">
+    <wsdl:operation name="getPatient12">
+      <wsdl:input message="tns:GetPatientRequest12"/>
+      <wsdl:output message="tns:GetPatientResponse12"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="HISSoapBinding12" type="tns:HISPortType12">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPatient12">
+      <soap:operation soapAction="http://hospital.com/his/getPatient12"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="HISService12">
+    <wsdl:port name="HISPort12" binding="tns:HISSoapBinding12">
+      <soap:address location="http://hospital.com/his/service12"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

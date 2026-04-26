@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://hospital.com/emr/emr-3.json",
+  "title": "EMR 3 - 妇科接口",
+  "description": "EMR系统接口定义文件 #3，用于妇科业务",
+  "version": "1.0.0",
+  "definitions": {
+    "Patient3_0": {
+      "type": "object",
+      "title": "Patient",
+      "description": "Patient信息定义",
+      "properties": {
+        "clinicalPatientId": {
+          "type": "string",
+          "description": "患者ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        }
+      },
+      "required": [
+        "clinicalPatientId",
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId"
+      ]
+    },
+    "Visit3_1": {
+      "type": "object",
+      "title": "Visit",
+      "description": "Visit信息定义",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "description": "患者姓名"
+        },
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        }
+      },
+      "required": [
+        "patientName",
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId"
+      ]
+    },
+    "Order3_2": {
+      "type": "object",
+      "title": "Order",
+      "description": "Order信息定义",
+      "properties": {
+        "visitId": {
+          "type": "string",
+          "description": "就诊ID"
+        },
+        "specimenId": {
+          "type": "string",
+          "description": "标本ID"
+        },
+        "studyId": {
+          "type": "string",
+          "description": "检查ID"
+        },
+        "reportId": {
+          "type": "string",
+          "description": "报告ID"
+        },
+        "doctorId": {
+          "type": "string",
+          "description": "医生工号"
+        },
+        "doctorName": {
+          "type": "string",
+          "description": "医生姓名"
+        },
+        "departmentCode": {
+          "type": "string",
+          "description": "科室编码"
+        }
+      },
+      "required": [
+        "visitId",
+        "specimenId",
+        "studyId",
+        "reportId",
+        "doctorId",
+        "doctorName",
+        "departmentCode"
+      ]
+    }
+  },
+  "paths": {
+    "/patient/3_0": {
+      "get": {
+        "operationId": "getPatient3_0",
+        "summary": "获取Patient信息",
+        "description": "获取Patient详细信息",
+        "tags": [
+          "EMR"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Patient3_0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visit/3_1": {
+      "get": {
+        "operationId": "getVisit3_1",
+        "summary": "获取Visit信息",
+        "description": "获取Visit详细信息",
+        "tags": [
+          "EMR"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Visit3_1"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/order/3_2": {
+      "get": {
+        "operationId": "getOrder3_2",
+        "summary": "获取Order信息",
+        "description": "获取Order详细信息",
+        "tags": [
+          "EMR"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/definitions/Order3_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
